@@ -47,6 +47,7 @@ select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 6
 ul { margin: 0; padding-left: 20px; }
 li { margin-bottom: 8px; font-size: 14.5px; }
  .highlight { color: #d9534f; font-weight: bold; }
+ .highlight1 { font-weight: bold;}
 
 .image-card { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
 .image-card h3 { color: #333; font-size: 16px; margin-bottom: 15px; text-align: left; }
@@ -180,7 +181,7 @@ function calculateDocs() {
     // R0 자동차등록증 재발급
     if (type === "R0") {
 
-        const baseDocs = ["자동차 등록증 재발급 신청서 작성"];
+        const baseDocs = ["<span class='highlight'>자동차 등록증 재발급 신청서</span> 작성"];
 
         switch (visitor) {
 
@@ -205,7 +206,7 @@ function calculateDocs() {
     // R1 자동차등록원부
     else if (type === "R1") {
 
-        const baseDocs = ["자동차등록원부 등본(초본) 발급 열람 신청서"];
+        const baseDocs = ["<span class='highlight'>자동차등록원부 등본(초본) 발급 열람 신청서</span> 작성"];
 
         switch (visitor) {
 
@@ -230,7 +231,7 @@ function calculateDocs() {
     // 이륜차 사용신고필증
     else if (type === "R2") {
 
-        const baseDocs = ["이륜차 사용신고필증"];
+        const baseDocs = ["<span class='highlight'>이륜차 사용신고필증 신청서</span> 작성"];
 
         switch (visitor) {
 
@@ -255,7 +256,7 @@ function calculateDocs() {
     // 이륜차 폐지증명서
     else if (type === "R3") {
 
-        const baseDocs = ["이륜차 폐지증명서"];
+        const baseDocs = ["<span class='highlight'>이륜차 폐지증명 신청서</span> 작성"];
 
         switch (visitor) {
 
@@ -277,7 +278,7 @@ function calculateDocs() {
     }
   else if (type === "R4") {
 
-        const baseDocs = ["이륜차 열람대장"];
+        const baseDocs = ["<span class='highlight'>이륜차 열람대장 신청서</span> 작성"];
 
         switch (visitor) {
 
