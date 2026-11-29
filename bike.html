@@ -61,6 +61,7 @@
 	li { margin-bottom: 8px; font-size: 14.5px; }
 	.badge { background: #e63946; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: normal; margin-right: 4px; }
     .highlight { color: #d9534f; font-weight: bold; }
+	.highlight1 { font-weight: bold; }	
 
 	.image-card { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
 	.image-card h3 { color: #333; font-size: 16px; margin-bottom: 15px; text-align: left; }
@@ -192,7 +193,7 @@ function calculateDocs() {
     if (type === "A_to_B") {
         // [유형 1] 판매자(A) -> 구매자(B)
         conditionText = "📌 양도인, 양수인 모두 방문 했을 경우";
-        const baseDocs = ["이륜자동차 신고사항 변경신고서 ", "자동차 양도증명서 "];
+        const baseDocs = ["<span class='highlight1'>이륜자동차 신고사항 변경신고서</span> 작성 ", "<span class='highlight1'>자동차 양도증명서</span> 작성 "];
         
         switch (visitor) {
             case "both":
@@ -229,7 +230,7 @@ function calculateDocs() {
         }
     } else if (type === "C_to_N") {
         // [유형 2] 폐지된 이륜차 -> 신규이전등록(N)
-        const baseDocs = ["이륜자동차 사용신고서 ", "자동차 양도증명서 "];
+        const baseDocs = ["<span class='highlight1'>이륜자동차 사용신고서</span> 작성 ", "<span class='highlight1'>자동차 양도증명서</span> 작성 "];
         
         switch (visitor) {
             
@@ -257,7 +258,7 @@ function calculateDocs() {
         }
     } else if (type === "New") {
 		// [유형 3] 새 이륜차 신규등록
-		const baseDocs = ["이륜자동차 사용신고서 "];
+		const baseDocs = ["<span class='highlight1'>이륜자동차 사용신고서</span> 작성 "];
 		switch (visitor) {
 			case "only_N":
 				docs = [
@@ -278,7 +279,7 @@ function calculateDocs() {
 		}
       } else if (type === "Old") {
 		// [유형 4] 이륜차 폐지 신청
-		const baseDocs = ["이륜자동차 사용폐지신고서 작성"];
+		const baseDocs = ["<span class='highlight1'>이륜자동차 사용폐지신고서</span> 작성"];
 		switch (visitor) {
 			case "only_O":
 				docs = [
@@ -295,6 +296,7 @@ function calculateDocs() {
 				"<span class='highlight'>[필수]</span> 위임장 작성 (소유자 도장 필수)",
 				"<span class='highlight'>[필수]</span> 소유자 신분증 사본",
 				"<span class='highlight'>[필수]</span> 이륜차 번호판 반납",
+				"<span class='highlight'>[필수]</span> 대리인 신분증",	
 				"<span class='highlight'>[확인]</span> 번호판은 미리 분해 후 반납하세요.",
 				"<span class='highlight'>[확인]</span> 이륜차 무 번호판 운행은 단속 대상입니다."
 					];
