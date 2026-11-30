@@ -69,6 +69,7 @@
         ul { margin: 8px 0 0 0; padding-left: 20px; }
         li { margin-bottom: 6px; font-size: 0.95rem; }
         .highlight { color: #d9534f; font-weight: bold; }
+		.highlight1 { font-weight: bold; }
         
         .image-section { margin-top: 35px; border-top: 2px dashed #ddd; padding-top: 20px; }
         .image-section h3 { color: #333; margin-bottom: 15px; font-size: 1.2rem; }
@@ -121,8 +122,8 @@ function checkDocuments() {
     if (isSellerAbsent && isBuyerAbsent) {
         conditionText = "📌 양도인, 양수인 모두 대리인이 방문한 경우";
         docs = [
-            "이전등록 신청서 작성",
-            "자동차양도증명서(양도인, 양수인 직접거래용) 작성",
+            "<span class='highlight1'>이전등록 신청서</span> 작성",
+            "<span class='highlight1'>자동차양도증명서(양도인, 양수인 직접거래용)</span> 작성",
             "<span class='highlight'>[필수]</span> 양수인(구매자) 도장이 찍힌 위임장",
 			"<span class='highlight'>[필수선택1]</span> 자동차 매도용 인감증명서 + 양도인 도장",
             "<span class='highlight'>[필수선택2]</span> 자동차 매도용 본인서명사실확인서(양도인)",
@@ -139,9 +140,9 @@ function checkDocuments() {
     } else if (isSellerAbsent) {
         conditionText = "📌 양수인(구매자)만 방문한 경우";
         docs = [
-            "이전등록 신청서 작성",
-            "자동차양도증명서(양도인, 양수인 직접거래용) 작성",
-			"양수인 위임장 작성",
+            "<span class='highlight1'>이전등록 신청서</span> 작성",
+            "<span class='highlight1'>자동차양도증명서(양도인, 양수인 직접거래용)</span> 작성",
+			"<span class='highlight1'>양수인 위임장</span> 작성",
             "<span class='highlight'>[필수선택1]</span> 자동차 매도용 인감증명서 + 양도인 도장",
             "<span class='highlight'>[필수선택2]</span> 자동차 매도용 본인서명사실확인서",
             "<span class='highlight'>[필수]</span> 양수인(구매자) 신분증",
@@ -155,8 +156,8 @@ function checkDocuments() {
     } else if (isBuyerAbsent) {
         conditionText = "📌 양도인(판매자)만 방문한 경우";
         docs = [
-            "이전등록 신청서 작성",
-            "자동차양도증명서(양도인, 양수인 직접거래용) 작성",
+            "<span class='highlight1'>이전등록 신청서</span> 작성",
+            "<span class='highlight1'>자동차양도증명서(양도인, 양수인 직접거래용)</span> 작성",
 			"양수인 위임장 작성",
             "<span class='highlight'>[필수]</span> 양도인(판매자) 신분증",
             "<span class='highlight'>[필수]</span> 양수인(구매자) 신분증 + 도장"
@@ -170,8 +171,8 @@ function checkDocuments() {
         // 체크 박스가 둘 다 해제되었을 때 (기본 상태)
         conditionText = "📌 양도인, 양수인 모두 방문 했을 경우";
         docs = [
-            "이전등록 신청서 작성",
-            "자동차양도증명서(양도인, 양수인 직접거래용) 작성",
+            "<span class='highlight1'>이전등록 신청서</span> 작성",
+            "<span class='highlight1'>자동차양도증명서(양도인, 양수인 직접거래용)</span> 작성",
             "<span class='highlight'>[필수]</span> 양도인(판매자) 신분증",
             "<span class='highlight'>[필수]</span> 양수인(구매자) 신분증",			
         ];
