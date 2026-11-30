@@ -46,6 +46,8 @@
         ul { margin: 0; padding-left: 20px; }
         li { margin-bottom: 8px; font-size: 14.5px; }
         .highlight { color: #d9534f; font-weight: bold; }
+        .highlight1 { font-weight: bold; }
+        
 
         /* 신청서 예시 이미지 영역 */
         .image-card { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
@@ -170,32 +172,32 @@ function calculateDocs() {
     let docs = [];
 
     if (type === "A_to_AB") {
-        const baseDocs = ["이전등록 신청서 작성", "자동차양도증명서 작성", "자동차 소유권 공동명의 조서 작성"];
+        const baseDocs = ["<span class='highlight1'>이전등록 신청서</span> 작성", "<span class='highlight1'>자동차양도증명서</span> 작성", "<span class='highlight1'>자동차 소유권 공동명의 조서</span> 작성"];
         switch (visitor) {
             case "both": docs = [...baseDocs, "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 신분증"]; break;
             case "only_B": docs = [...baseDocs, "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> A 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> A 도장이 찍힌 자동차 양도증명서"]; break;
-            case "only_A": docs = [...baseDocs, "위임장 작성", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> B 도장"]; break;
-            case "agent": docs = [...baseDocs, "위임장 작성", "<span class='highlight'>[필수]</span> A 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> A 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> B 도장", "<span class='highlight'>[필수]</span> 방문한 대리인 신분증"]; break;
+            case "only_A": docs = [...baseDocs, "<span class='highlight1'>위임장</span> 작성", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> B 도장"]; break;
+            case "agent": docs = [...baseDocs, "<span class='highlight1'>위임장</span> 작성", "<span class='highlight'>[필수]</span> A 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> A 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> B 도장", "<span class='highlight'>[필수]</span> 방문한 대리인 신분증"]; break;
         }
     } else if (type === "AB_to_A") {
-        const baseDocs = ["자동차 이전등록신청서 작성", "자동차 양도증명서 작성"];
+        const baseDocs = ["<span class='highlight1'>자동차 이전등록신청서</span> 작성", "<span class='highlight1'>자동차 양도증명서</span> 작성"];
         switch (visitor) {
             case "both": docs = [...baseDocs, "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 신분증"]; break;
             case "only_A": docs = [...baseDocs, "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서"]; break;
-            case "only_B": docs = [...baseDocs, "위임장 작성", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> A 도장"]; break;
-            case "agent": docs = [...baseDocs, "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> A 도장이 찍힌 자동차 양도증명서", "위임장 작성", "<span class='highlight'>[필수]</span>B 신분증", "B 도장", "방문한 대리인 신분증"]; break;
+            case "only_B": docs = [...baseDocs, "<span class='highlight1'>위임장</span> 작성", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> A 도장"]; break;
+            case "agent": docs = [...baseDocs, "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> A 도장이 찍힌 자동차 양도증명서", "<span class='highlight1'>위임장</span> 작성", "<span class='highlight'>[필수]</span>B 신분증", "B 도장", "방문한 대리인 신분증"]; break;
         }
     } else if (type === "AB_to_AC") {
-        const baseDocs = ["자동차 이전등록신청서 작성", "자동차 양도증명서 작성"];
+        const baseDocs = ["<span class='highlight1'>자동차 이전등록신청서</span> 작성", "<span class='highlight1'>자동차 양도증명서</span> 작성"];
         switch (visitor) {
             case "all": docs = [...baseDocs, "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 신분증","<span class='highlight'>[필수]</span> C 신분증"]; break;
-            case "only_A": docs = [...baseDocs, "C 위임장 작성", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span> C 도장"]; break;
-            case "only_B": docs = [...baseDocs, "C 위임장 작성", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> A 도장"]; break;
+            case "only_A": docs = [...baseDocs, "<span class='highlight1'>C 위임장</span> 작성", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span> C 도장"]; break;
+            case "only_B": docs = [...baseDocs, "<span class='highlight1'>C 위임장</span> 작성", "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> A 도장"]; break;
             case "only_C": docs = [...baseDocs, "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서"]; break;
-            case "only_AB": docs = [...baseDocs, "C 위임장 작성", "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> C 도장"]; break;
+            case "only_AB": docs = [...baseDocs, "<span class='highlight1'>C 위임장</span> 작성", "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> C 도장"]; break;
             case "only_AC": docs = [...baseDocs, "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span> C 신분증", "<span class='highlight'>[필수]</span> A 신분증", "<span class='highlight'>[필수]</span> B 도장"]; break;
             case "only_BC": docs = [...baseDocs, "<span class='highlight'>[필수]</span> B 신분증", "<span class='highlight'>[필수]</span> C 신분증"]; break; 
-            case "agent": docs = [...baseDocs, "C 위임장 작성", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span>C 신분증", "C 도장", "방문한 대리인 신분증"]; break;
+            case "agent": docs = [...baseDocs, "<span class='highlight1'>C 위임장</span> 작성", "<span class='highlight'>[필수]</span> B 자동차 매도용 인감증명서", "<span class='highlight'>[필수]</span> B 도장이 찍힌 자동차 양도증명서", "<span class='highlight'>[필수]</span>C 신분증", "C 도장", "방문한 대리인 신분증"]; break;
         }
     }
 
