@@ -47,6 +47,7 @@ select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 6
 ul { margin: 0; padding-left: 20px; }
 li { margin-bottom: 8px; font-size: 14.5px; }
  .highlight { color: #d9534f; font-weight: bold; }
+ .highlight1 { font-weight: bold; }
 
 .image-card { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
 .image-card h3 { color: #333; font-size: 16px; margin-bottom: 15px; text-align: left; }
@@ -160,7 +161,7 @@ function calculateDocs() {
 
     if (type === "R1") {
         // [유형 1] 외부장치용 등록번호판 발급
-        const baseDocs = ["외부장치용 등록번호판 발급(반납) 신청서 작성"];
+        const baseDocs = ["<span class='highlight1'>외부장치용 등록번호판 발급(반납) 신청서</span> 작성"];
         
         switch (visitor) {
             case "owner":
@@ -178,7 +179,7 @@ function calculateDocs() {
         }
     } else if (type === "R2") {
         // [유형 2] 등록번호판재발급등 신청서
-        const baseDocs = ["등록번호판재발급등 신청서 작성"];
+        const baseDocs = ["<span class='highlight1'>등록번호판재발급등 신청서</span> 작성"];
         
         switch (visitor) {
             
@@ -203,7 +204,7 @@ function calculateDocs() {
         }
     } else if (type === "R3") {
         // [유형 3] 외부장치용 등록번호판 반납
-        const baseDocs = ["외부장치용 등록번호판 발급(반납) 신청서 작성"];
+        const baseDocs = ["<span class='highlight1'>외부장치용 등록번호판 발급(반납) 신청서</span> 작성"];
         
         switch (visitor) {
             
