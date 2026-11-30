@@ -47,6 +47,7 @@ select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 6
 ul { margin: 0; padding-left: 20px; }
 li { margin-bottom: 8px; font-size: 14.5px; }
  .highlight { color: #d9534f; font-weight: bold; }
+ .higtlight1 { font-weight: bold;}
 
 .image-card { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
 .image-card h3 { color: #333; font-size: 16px; margin-bottom: 15px; text-align: left; }
@@ -161,7 +162,7 @@ function calculateDocs() {
     // R1 자동차등록번호 변경
     if (type === "R1") {
 
-        const baseDocs = ["변경등록 신청서 작성"];
+        const baseDocs = ["<span class='highlight1'>변경등록 신청서</span> 작성"];
 
         switch (visitor) {
 
