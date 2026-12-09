@@ -162,7 +162,7 @@ function calculateDocs() {
     // R1 자동차등록번호 변경
     if (type === "R1") {
 
-        const baseDocs = ["<span class='highlight1'>변경등록 신청서</span> 작성"];
+        // const baseDocs = ["<span class='highlight1'>변경등록 신청서</span> 작성"];
 
         switch (visitor) {
 
@@ -170,7 +170,6 @@ function calculateDocs() {
                 docs = [
                     
                     "<span class='highlight1'>[안내]</span> 번호변경은 사유가 있어야 가능합니다.",
-                
                     "<span class="highlight1'>변경등록 신청서</span> 작성",
                     "<span class='highlight'>[필수]</span> 신분증",
                     "<span class='highlight'>[공동명의]</span> 공동명의자 미방문 시 신분증, 일반도장 지참",
@@ -182,7 +181,8 @@ function calculateDocs() {
 
             case "agent":
                 docs = [
-                    ...baseDocs,
+                    "<span class='highlight1'>[안내]</span> 번호변경은 사유가 있어야 가능합니다.",
+                    "<span class="highlight1'>변경등록 신청서</span> 작성",
                     "<span class='highlight1'>위임장</span> 작성 - 소유자 도장날인(본인서명사실확인서 제출 시 서명 가능)",
                     "<span class='highlight'>[필수]</span> 자동차 소유자 신분증",
                     "<span class='highlight'>[필수]</span> 방문한 대리인 신분증",
