@@ -85,6 +85,7 @@
             <option value="C_to_N">폐지된 이륜차 등록</option>
 			<option value="New">새 이륜차 신규등록</option>
 			<option value="Old">이륜차 폐지 신청</option>
+			<option value="Number">이륜차 번호 변경 및 번호판 분실</option>
         </select>
     </div>
 
@@ -131,7 +132,10 @@ const visitorOptions = {
 	Old: [
 		{ value: "only_O", label: "소유자 방문" },
 		{ value: "agent", label: "대리인 방문"}
-	]
+	],
+	Number: [
+		{ value: "only_O", label: "소유자 방문" },
+		{ value: "agent", label: "대리인 방문"}
 };
 
 // [명의변경 유형] + [방문자 조합]에 따른 이미지 매핑 구조
@@ -158,7 +162,11 @@ const imageMap = {
 	 Old: {
 		 only_O: ["./img/bike/12.png"],
 		 agent: ["./img/bike/12-1.png", "./img/bike/12-9.png"]
-	 }
+	 },
+	Number: {
+		only_O: ["./img/bike/14-change.png"], 
+		agent: ["./img/bike/14-cahnge-1.png", "./img/bike/14-change-9.png"]
+	}
 };
 
 // 1단계 선택에 따라 2단계 드롭다운 변경
@@ -302,7 +310,31 @@ function calculateDocs() {
 					];
 				break;
 		}
+	} else if (type === "Number") {
+		// [유형 5] 이륜차 번호판 변경 및 번호변경
+		const baseDocs = ["<span class='highlight1'>이륜자동차 신고사항 변경신고서</span> 작성"];
+		switch (visitor) {
+			case "only_O" :
+				docs = [
+					...baseDocs,
+					"<span class='highlight'>[필수]</span> 소유자 신분증",
+					"<span class='highlight'>[필수]</span> 새 번호판 장착 후 기존 번호판 반납",
+					"<span class='highlight'>[확인]</span> 번호판 분실의 경우 분실확인증(경찰서 발급) 제출 후 번호변경" 
+					];
+			break;
+			case "agent":
+				docs = [
+					...baseDocs,
+				"<span class='highlight'>[필수]</span> 위임장 작성 (소유자 도장 필수)",
+				"<span class='highlight'>[필수]</span> 소유자 신분증 사본",
+				"<span class='highlight'>[필수]</span> 새 번호판 장착 후 기존 번호판 반납"
+				"<span class='highlight'>[필수]</span> 대리인 신분증",
+				"<span class='highlight'>[확인]</span> 번호판 분실의 경우 분실확인증(경찰서 발급) 제출 후 번호변경"
+				];
+				break;
+		}
 	}
+				
 
 
     // 결과 렌더링
