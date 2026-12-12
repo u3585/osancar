@@ -136,6 +136,7 @@ const visitorOptions = {
 	Number: [
 		{ value: "only_O", label: "소유자 방문" },
 		{ value: "agent", label: "대리인 방문"}
+		]
 };
 
 // [명의변경 유형] + [방문자 조합]에 따른 이미지 매핑 구조
@@ -327,7 +328,7 @@ function calculateDocs() {
 					...baseDocs,
 				"<span class='highlight'>[필수]</span> 위임장 작성 (소유자 도장 필수)",
 				"<span class='highlight'>[필수]</span> 소유자 신분증 사본",
-				"<span class='highlight'>[필수]</span> 새 번호판 장착 후 기존 번호판 반납"
+				"<span class='highlight'>[필수]</span> 새 번호판 장착 후 기존 번호판 반납",
 				"<span class='highlight'>[필수]</span> 대리인 신분증",
 				"<span class='highlight'>[확인]</span> 번호판 분실의 경우 분실확인증(경찰서 발급) 제출 후 번호변경"
 				];
