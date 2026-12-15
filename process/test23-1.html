@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>자동차 명의이전 안내</title>
+        <style>
+            body{margin:0;background:#eef3f9;font-family:system-ui,'Malgun Gothic',sans-serif;color:#14243b}
+            main{max-width:1450px;margin:auto;padding:18px}h1{margin:0 0 6px;font-size:25px}
+            .note{color:#52647c;font-size:13px}
+            .options,
+            .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:13px 0;padding:12px;background:white;border-radius:12px}
+            .options label{cursor:pointer}
+            .layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr);gap:14px}
+            .mapbox,
+            .panel{background:white;border-radius:14px;padding:12px;box-shadow:0 3px 18px #23395512}
+            .mapbox svg{width:100%;height:auto;display:block;border:1px solid #cbd5e1}
+            .panel h2{font-size:21px;margin:8px 0}
+            .panel p{line-height:1.7}
+            .tag{color:#1d4ed8;font-weight:700}
+            .info{background:#eff6ff;padding:12px;border-radius:9px;white-space:pre-line;line-height:1.7}
+            .controls button{border:0;border-radius:9px;padding:10px 15px;background:#e4ebf5;color:#1c3456;font-weight:700;cursor:pointer}
+            .controls 
+            .primary{background:#2563eb;color:white}
+            .controls button:disabled{opacity:.45}
+            .legend{font-size:13px;margin-top:9px}
+            .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 12px}
+            .progress{height:9px;background:#dce6f5;border-radius:8px;margin-top:20px;overflow:hidden}
+            .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+	#route{display:none;}
+	<!-- #route{fill:none;stroke:#2563eb;stroke-width:4;stroke-dasharray:9 7;opacity:.65} -->
+	#buyer,
+	#sellerDot{stroke:white;stroke-width:4;filter:drop-shadow(0 2px 3px #33415588)}
+	.spot{display:none;}
+            <!-- .spot{fill:#fff;stroke:#2563eb;stroke-width:3;opacity:.9} ->
+            .spotText{font-size:15px;font-weight:800;fill:#1e40af;text-anchor:middle;pointer-events:none}@media(max-width:800px){.layout{grid-template-columns:1fr}main{padding:9px}h1{font-size:21px}}
+            </style>
+            </head>
+            <body>
+                <main>
+                    <h1>🚗 자동차 명의이전 과정 안내 예시</h1>
+                    <div class="note">오산시 차량등록사업소 내부 지도</div>
+                    <div class="options">
+                         <label style="display:none;">
+                         <input type="checkbox" id="atm"> 현금이 없어 ATM 방문
+                         </label> 
+                        <label>
+                            <input type="checkbox" id="plate"> 번호판 변경
+                        </label>
+                        <label>
+                            <input type="checkbox" id="sellerLeaves" checked> 접수 후 판매자 귀가
+                        </label>
+                    </div>
+                    
+                    <div class="layout">
+                        <section class="mapbox">
+                            <svg id="map" viewBox="0 0 1280 720" aria-label="업로드한 차량등록사업소 배치도와 이동 경로">
+                                <image href="map1.png"x="0" y="0" width="1280" height="720" preserveAspectRatio="none"/>
+                                <path id="route"/><g id="markers"></g>
+                                <circle id="buyer" r="12" fill="#2563eb" cx="550" cy="680"/>
+                                <circle id="sellerDot" r="12" fill="#f97316" cx="576" cy="680"/></svg>
+                                <div class="legend">
+                                    <span class="dot" style="background:#2563eb"></span>양도인(구매자) 
+                                    <span class="dot" style="background:#f97316"></span>양수인(판매자)　┄ 이동 동선(예시)
+                                    </div>
+                                    </section>
+                                    <aside class="panel">
+                                        <div id="stepCount" class="tag"></div>
+                                        <h2 id="title"></h2><p id="desc"></p>
+                                        <div class="info" id="detail" aria-live="polite"></div>
+                                        <div class="progress">
+                                            <div class="bar" id="bar">
+
+                                            </div>
+                                            </div>
+                                            <p class="note" id="nextInfo"></p>
+                                            </aside></div>
+                                            <div class="controls">
+                                                <button id="prev">◀ 이전</button>
+                                                <button class="primary" id="play">▶ 자동 재생</button>
+                                                <button id="next">다음 ▶</button>
+                                                <button id="reset">↺ 처음부터</button>
+                                                </div>
+                                                <p class="note">※ 오산시 차량등록사업소 2026년 기준으로 제작되었습니다.</p>
+                                                </main>
+                                <script>
+                                    const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
+                                    const P={entrance:[540,610],write:[1080,530],ticket:[600,580],desk:[875,220],eight:[415,220],tax:[155,500],seat:[350,420],atm:[1135,440],bank:[155,360],five:[690,220],exit:[540,800]};
+// Waypoints pass through the open central hall rather than directly across desks.
+
+                                    const hall=[650,365];
+                                    const routes={entrance:[[540,610]],
+                                                    write:[[540,360],[540,360],[1080,360],[1080,530]],
+                                                    ticket:[[1080,360],[600,360],[600,580]],
+				    wait1:[[600,350],[875,350]],
+                                                    desk:[[600,580],[600,350],[875,220]],
+                                                    eight:[[875,220],[415,220],],
+                                                    tax:[[415,320],[415,365],[155,365],[155,500]],
+                                                    seat:[[155,500],[350,500],[350,420]],
+                                                    atm:[[390,505],[390,365],[1100,365],[1100,520],[1140,520]],
+                                                    bank:[[350,420],[155,360]],
+                                                    bankFromAtm:[[1140,520],[1100,520],[1100,365],[170,365],[170,410],[145,410]],
+                                                    five:[[155,360],[690,220]],
+                                                    exitFromFive:[[690,320],[690,365],[550,365],[540,800]],
+                                                    exitFromDesk:[[900,320],[900,365],[550,365],[540,700]]};
+                                    let steps=[],index=0,playing=false,epoch=0,delay=null,buyer=[540,700],seller=[550,610];
+
+function build(){steps=[{id:'entrance',name:'차량등록사업소 방문전 확인 사항',desc:'양도인(판매자)와 양수인(구매자) 차량등록사업소 방문.',detail:'- 양수인, 양도인 신분증 지참\n- 신분증(주민증, 운전면허증, 여권, 모바일 신분증)\n- 양수인 보험가입이 되어야 접수 가능\n - 자동차등록증, 주행거리 확인'},{id:'write',name:'민원작성대',desc:'②이전등록신청서와 ③양도증명서를 작성합니다.',detail:'- 이전등록신청서와 양도증명서를 꼼꼼히 작성\n- 모르는 부분이 있으면 접수창구에 문의'},
+{id:'ticket',name:'번호표 발급기',desc:'번호표를 뽑고 접수 순서를 기다립니다.',detail:'번호가 호출되면 1~4번 창구로 이동'},
+{id:'desk',name:'1~4번 창구 접수',desc:'신청서 제출하고 두 사람의 신분을 확인받습니다.',detail:'- 번호 변경을 원하면 요청하세요.\n- 자동차에 압류가 있으면 명의이전 불가\n- 보험가입이 되어 있지 않아도 명의이전 불가\n- 저당은 승계를 해야 이전 가능\n- 접수 후 판매자는 귀가 가능\n- 접수가 끝나면 8번 창구 앞에서 대기하세요.'},
+{id:'eight',name:'8번 창구 세금 고지서 인수',desc:'취득세·공채 관련 고지서를 받으세요.',detail:'- 고지서를 받아 납부할 항목과 금액을 확인\n- 납후할 금액이 없는 경우도 있습니다.'},{id:'tax',name:'공과금 수납기',desc:'공과금 수납기에서 취득세를 납부합니다.',detail:'- 공과금 수납기에서 지방세 메뉴 선택\n- 신용카드 또는 체크카드(계좌이체)를 선택\n- 취득세 금액을 확인하고 납부\n- 본인이 납부할 공과금이 있다면 함께 납부하세요'},{id:'seat',name:'공채 납부하기',desc:'공채가 있다면 고지서 뒷면 전화번호로 전화하세요.',detail:'- 고지서 뒷면 전화번호로 전화를 합니다.\n- 상담원의 요구에 응답합니다.\n - 자동차등록번호, 이름, 금액을 말합니다.\n- 공채 할인과 매입을 선택해서 알려주세요. \n- 금액과 계좌를 문자로 받습니다. \n- 납부하면 납부 완료 문자가 옵니다.'}];if($('atm').checked)steps.push({id:'atm',name:'ATM 현금 출금',desc:'수입인지 구매용 현금이 없다면 ATM을 방문합니다.',detail:'예시 준비금: 현금 3,000원'});steps.push({id:'bank',name:'농협에서 수입인지 구매',desc:'농협 창구에서 수입인지를 구매합니다.',detail:'- 수입인지는 3,000원이며 현금만 받습니다.\n- 현금이 없다면 ATM 기기를 이용하세요.'},{id:'five',name:'5번 창구 자동차등록증 발급',desc:'.\n취득세 · 공채 처리 완료를 알려주세요. .',detail:'- 5번 창구를 방문합니다.\n- 취득세 · 공채 납부 완료를 알려주세요.\n- 수입인지도 제출하세요.\n- 잠시 대기하면 이름을 불러줍니다.'});if($('plate').checked)steps.push({id:'plate',name:'번호판 변경 절차',
+desc:'번호변경 수수료·서류 처리 후 제작소에서 교체하고 기존 번호판을 반납합니다.',detail:'번호판 제작소 및 반납 장소는 이 배치도에 표시되지 않아 지도 밖 별도 절차로 안내합니다.'});steps.push({id:'exit',name:'자동차등록증 수령 후 귀가',desc:'명의이전이 완료 되었습니다.',detail:'- 새로운 자동차등록증을 받고 확인하세요.\n- 안녕히 가세요.'});}
+function point(id){return P[id]||P.five}function set(el,p){el.setAttribute('cx',p[0]);el.setAttribute('cy',p[1])}function pathFor(from,to){if(to==='bank'&&from==='atm')return routes.bankFromAtm;if(to==='exit')return routes.exitFromFive;if(to==='plate')return [[690,320]];if(to==='bank'&&from==='seat')return routes.bank;if(routes[to]&&routes[to][0][0]===point(from)[0]&&routes[to][0][1]===point(from)[1])return routes[to];const r=routes[to]||[point(to)];return [point(from),...r.slice(1)]}
+function polyPos(pts,t){let lens=[],total=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);lens.push(d);total+=d}if(!total)return pts.at(-1);let d=t*total;for(let i=0;i<lens.length;i++){if(d<=lens[i]){const k=lens[i]?d/lens[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]}d-=lens[i]}return pts.at(-1)}
+function move(el,pts,ms,run){return new Promise(resolve=>{let start;function frame(ts){if(run!==epoch){resolve(false);return}if(start===undefined)start=ts;const t=Math.min(1,(ts-start)/ms);set(el,polyPos(pts,t));if(t<1)requestAnimationFrame(frame);else resolve(true)}requestAnimationFrame(frame)})}
+function render(){const s=steps[index];$('stepCount').textContent=`${index+1} / ${steps.length} 단계`;$('title').textContent=s.name;$('desc').textContent=s.desc;$('detail').textContent=s.detail;$('bar').style.width=((index+1)/steps.length*100)+'%';$('nextInfo').textContent=index<steps.length-1?'다음: '+steps[index+1].name:'전체 절차 완료';$('prev').disabled=index===0;$('next').disabled=index===steps.length-1;const pts=[];for(let i=1;i<=index;i++){const a=steps[i-1].id,b=steps[i].id;const seg=pathFor(a,b);pts.push(...(i===1?seg:seg.slice(1)))}$('route').setAttribute('d',pts.length?'M '+pts.map(p=>p.join(' ')).join(' L '):'');$('markers').replaceChildren();if(s.id!=='plate'){const p=point(s.id),c=document.createElementNS(svgNS,'circle');c.setAttribute('class','spot');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','19');$('markers').append(c)}}
+function stop(){playing=false;clearTimeout(delay);$('play').textContent='▶ 자동 재생'}
+async function go(n){if(n<0||n>=steps.length)return;const run=++epoch,old=index;index=n;render();const from=steps[old].id,to=steps[n].id;const pts=pathFor(from,to);await move($('buyer'),pts,1100,run);if(run!==epoch)return;buyer=point(to);if(n<=3){$('sellerDot').style.display='';set($('sellerDot'),[buyer[0]+26,buyer[1]])}else if($('sellerLeaves').checked){if(n===4){await move($('sellerDot'),routes.exitFromDesk,1250,run);if(run!==epoch)return}$('sellerDot').style.display='none'}else{$('sellerDot').style.display='';set($('sellerDot'),[buyer[0]+26,buyer[1]])}if(playing&&run===epoch){if(index===steps.length-1){stop();return}delay=setTimeout(()=>go(index+1),1400)}}
+function reset(){stop();epoch++;build();index=0;buyer=P.entrance;set($('buyer'),buyer);set($('sellerDot'),[576,610]);$('sellerDot').style.display='';render()}
+$('next').addEventListener('click',()=>{stop();go(index+1)});$('prev').addEventListener('click',()=>{stop();const target=index-1;epoch++;index=target;set($('buyer'),point(steps[index].id));$('sellerDot').style.display=(index>3&&$('sellerLeaves').checked)?'none':'';set($('sellerDot'),[point(steps[index].id)[0]+26,point(steps[index].id)[1]]);render()});$('reset').addEventListener('click',reset);$('play').addEventListener('click',()=>{if(playing){stop();epoch++;return}playing=true;$('play').textContent='⏸ 일시정지';go(index===steps.length-1?0:index+1)});['atm','plate','sellerLeaves'].forEach(id=>$(id).addEventListener('change',reset));
+// Previous-step navigation: reconstruct current dot location and animate backwards.
+$('prev').addEventListener('click',()=>{});
+reset();</script></body></html>
